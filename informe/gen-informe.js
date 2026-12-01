@@ -176,20 +176,20 @@ A(vinetas([
 
 // 5
 A(H1('5. Marco conceptual y criterios de referencia'));
-A(P('El análisis se apoya en los conceptos que se definen a continuación, tomados de la norma ISO 9000:2015 y de la literatura técnica de control estadístico de la calidad.'));
+A(P('El análisis se apoya en los conceptos que se definen a continuación. Las definiciones relativas a calidad y conformidad se toman de la norma ISO 9000:2015 (Organización Internacional de Normalización, 2015); las referidas a variación, control estadístico y capacidad del proceso siguen a Montgomery (2019) y a Gutiérrez Pulido (2020), y se adaptan en cada caso a la unidad de análisis de este estudio.'));
 A(tabla('Conceptos empleados en el informe',
   ['Concepto', 'Definición operativa adoptada'],
   [
     ['Calidad', 'Grado en que un conjunto de características inherentes de un objeto cumple con los requisitos (ISO 9000:2015). Aquí, el grado en que la habitación entregada cumple el estándar de limpieza, equipamiento y puntualidad.'],
     ['No conformidad', 'Incumplimiento de un requisito. En este estudio, cada defecto detectado en una habitación antes de su entrega.'],
     ['Habitación no conforme', 'Habitación que presenta al menos una no conformidad. Una habitación no conforme puede acumular varias no conformidades.'],
-    ['Variación por causas comunes', 'Variación inherente al proceso, presente de forma estable y atribuible al sistema de trabajo.'],
+    ['Variación por causas comunes', 'Variación inherente al proceso, presente de forma estable y atribuible al sistema de trabajo (Montgomery, 2019).'],
     ['Variación por causas especiales', 'Variación atribuible a un factor identificable y ajeno al funcionamiento habitual del proceso.'],
-    ['Capacidad del proceso', 'Aptitud del proceso para generar resultados dentro de los límites de especificación, medida por los índices Cp y Cpk.'],
+    ['Capacidad del proceso', 'Aptitud del proceso para generar resultados dentro de los límites de especificación, medida por los índices Cp y Cpk; se considera capaz cuando ambos superan la unidad (Gutiérrez Pulido, 2020).'],
     ['Punto crítico de control', 'Etapa del proceso en la que puede aplicarse un control para prevenir, eliminar o reducir un riesgo a un nivel aceptable.'],
     ['Acción correctiva', 'Acción para eliminar la causa de una no conformidad detectada y evitar que vuelva a ocurrir.'],
     ['Acción preventiva', 'Acción para eliminar la causa de una no conformidad potencial antes de que se produzca.'],
-    ['NPR', 'Número de prioridad del riesgo, producto de gravedad, ocurrencia y detección en el análisis modal de fallos y efectos.'],
+    ['NPR', 'Número de prioridad del riesgo, producto de gravedad, ocurrencia y detección en el análisis modal de fallos y efectos (Gutiérrez Pulido, 2020).'],
   ], [22, 78]));
 A(P('Los criterios normativos de referencia aplicables al caso son los siguientes:'));
 A(vinetas([
@@ -400,6 +400,7 @@ A(tabla('Correspondencia entre requisitos normativos y acciones propuestas',
 
 A(H2('11.5. Desarrollo sostenible y responsabilidad social'));
 A(P('La propuesta integra las tres dimensiones del desarrollo sostenible sin que ninguna mejore a costa de las demás: el ahorro económico no se obtiene incrementando la carga del personal, y la reducción de la carga no se consigue aumentando el consumo de recursos. Las tres dimensiones se midieron de forma independiente en los apartados anteriores.'));
+A(P('Para situar el alcance de la propuesta en un marco reconocido, se contrastó con los Objetivos de Desarrollo Sostenible de la Agenda 2030 (Organización de las Naciones Unidas, 2015). Cuatro de ellos guardan relación directa con los hallazgos de este estudio.'));
 A(tabla('Alineación con los Objetivos de Desarrollo Sostenible',
   ['ODS', 'Denominación', 'Vínculo con la propuesta'],
   [
