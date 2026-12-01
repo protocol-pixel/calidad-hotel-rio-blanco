@@ -1,0 +1,15 @@
+{
+  "name": "informe-hotel-rio-blanco",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genera el informe final del curso Gestión de la Calidad a partir de los datos del repositorio",
+  "scripts": {
+    "figuras": "node gen-figuras.js",
+    "informe": "node gen-informe.js",
+    "todo": "node gen-figuras.js && node gen-informe.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "sharp": "^0.35.6"
+  }
+}

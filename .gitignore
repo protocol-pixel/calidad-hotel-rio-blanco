@@ -1,0 +1,4 @@
+# Dependencias y material intermedio del generador del informe
+node_modules/
+package-lock.json
+informe/figuras/
