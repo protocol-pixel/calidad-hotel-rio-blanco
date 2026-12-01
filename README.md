@@ -32,4 +32,7 @@ Docente: Jimmy Nicola
   Google Fonts: sin conexión la presentación funciona igual, con la tipografía
   del sistema.
 
-Caso de estudio académico.
+Estudio de campo realizado en el Hotel Río Blanco (Piura) del 1 al 14 de
+septiembre de 2026, sobre las 161 habitaciones que cambiaron de huésped en ese
+periodo. Todos los datos del informe y de las presentaciones proceden de ese
+registro censal.
