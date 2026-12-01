@@ -174,30 +174,8 @@ A(vinetas([
   'Evaluar el impacto económico, social, ambiental y normativo de la propuesta, así como su alineación con criterios de desarrollo sostenible y responsabilidad social.',
 ]));
 
-// 5
-A(H1('5. Marco conceptual y criterios de referencia'));
-A(P('El análisis se apoya en los conceptos que se definen a continuación. Las definiciones relativas a calidad y conformidad se toman de la norma ISO 9000:2015 (Organización Internacional de Normalización, 2015); las referidas a variación, control estadístico y capacidad del proceso siguen a Montgomery (2019) y a Gutiérrez Pulido (2020), y se adaptan en cada caso a la unidad de análisis de este estudio.'));
-A(tabla('Conceptos empleados en el informe',
-  ['Concepto', 'Definición operativa adoptada'],
-  [
-    ['Calidad', 'Grado en que un conjunto de características inherentes de un objeto cumple con los requisitos (ISO 9000:2015). Aquí, el grado en que la habitación entregada cumple el estándar de limpieza, equipamiento y puntualidad.'],
-    ['No conformidad', 'Incumplimiento de un requisito. En este estudio, cada defecto detectado en una habitación antes de su entrega.'],
-    ['Habitación no conforme', 'Habitación que presenta al menos una no conformidad. Una habitación no conforme puede acumular varias no conformidades.'],
-    ['Variación por causas comunes', 'Variación inherente al proceso, presente de forma estable y atribuible al sistema de trabajo (Montgomery, 2019).'],
-    ['Variación por causas especiales', 'Variación atribuible a un factor identificable y ajeno al funcionamiento habitual del proceso.'],
-    ['Capacidad del proceso', 'Aptitud del proceso para generar resultados dentro de los límites de especificación, medida por los índices Cp y Cpk; se considera capaz cuando ambos superan la unidad (Gutiérrez Pulido, 2020).'],
-    ['Punto crítico de control', 'Etapa del proceso en la que puede aplicarse un control para prevenir, eliminar o reducir un riesgo a un nivel aceptable.'],
-    ['Acción correctiva', 'Acción para eliminar la causa de una no conformidad detectada y evitar que vuelva a ocurrir.'],
-    ['Acción preventiva', 'Acción para eliminar la causa de una no conformidad potencial antes de que se produzca.'],
-    ['NPR', 'Número de prioridad del riesgo, producto de gravedad, ocurrencia y detección en el análisis modal de fallos y efectos (Gutiérrez Pulido, 2020).'],
-  ], [22, 78]));
-A(P('Los criterios normativos de referencia aplicables al caso son los siguientes:'));
-A(vinetas([
-  [new TextRun({ text: 'ISO 9001:2015. ', bold: true }), new TextRun('Apartados 8.1 (planificación y control operacional), 8.4 (control de procesos, productos y servicios suministrados externamente), 8.6 (liberación de productos y servicios), 8.7 (control de salidas no conformes) y 9.1.2 (satisfacción del cliente).')],
-  [new TextRun({ text: 'D.S. N.° 001-2015-MINCETUR. ', bold: true }), new TextRun('Reglamento de Establecimientos de Hospedaje, que exige condiciones permanentes de limpieza, higiene y mantenimiento.')],
-  [new TextRun({ text: 'Ley N.° 29783, de Seguridad y Salud en el Trabajo. ', bold: true }), new TextRun('Obligación del empleador de identificar y controlar los riesgos derivados de la organización del trabajo, incluida la carga laboral.')],
-  [new TextRun({ text: 'D.L. N.° 1278, Ley de Gestión Integral de Residuos Sólidos. ', bold: true }), new TextRun('Principio de minimización en la fuente, aplicable a los reprocesos de lavado y a los artículos de aseo.')],
-]));
+// 5 (en su propio modulo: es la seccion mas larga y la unica con ecuaciones)
+A(require('./marco.js')({ P, H1, H2, tabla, vinetas }, d));
 
 // 6
 A(H1('6. Descripción técnica del proceso'));
