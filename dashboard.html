@@ -81,7 +81,7 @@ params(){return {...params}},setParams(p){Object.assign(params,p);run()},resetPa
 </section>
 <div class="rb-grid">
 <section class="rb-card rb-wide" id="grafica-p"><h2 class="rb-h">Gráfica de control p</h2><p class="rb-note">Proporción diaria de habitaciones no conformes. Línea punteada: límite superior de cada día. Haz clic en un día para filtrar.</p><div class="rb-chart dash-skeleton" id="c-p" data-source="control dias"></div><div class="rb-tip"></div></section>
-<section class="rb-card" id="pareto"><h2 class="rb-h">Pareto de no conformidades</h2><p class="rb-note">En color, las categorías que juntas llegan hasta el 80%.</p><div class="rb-chart dash-skeleton" id="c-pa" data-source="pareto"></div><div class="rb-tip"></div></section>
+<section class="rb-card" id="pareto"><h2 class="rb-h">Pareto de no conformidades</h2><p class="rb-note">En color, los pocos vitales: el corte cuyo acumulado queda más cerca del 80%.</p><div class="rb-chart dash-skeleton" id="c-pa" data-source="pareto"></div><div class="rb-tip"></div></section>
 <section class="rb-card" id="histograma"><h2 class="rb-h">Tiempo de preparación</h2><p class="rb-note">Habitaciones por minuto. En rojo, fuera de 25 a 45 min.</p><div class="rb-chart dash-skeleton" id="c-h" data-source="tiempos resumen"></div><div class="rb-tip"></div></section>
 <section class="rb-card rb-wide" id="dispersion"><h2 class="rb-h">Carga diaria vs. no conformidades</h2><p class="rb-note">Cada punto es un día; en color, los de la selección. Correlación r = <span data-source="regresion" data-field="r_txt" data-row="0">—</span>.</p><div class="rb-chart dash-skeleton" id="c-d" data-source="dias regresion"></div><div class="rb-tip"></div></section>
 </div>
@@ -101,7 +101,9 @@ const grupos=[['todos',()=>true],['Entre semana',r=>r.tipo==='Entre semana'],['F
 grupos.forEach(([g,f])=>{const set=new Set(dias.filter(f).map(d=>d.fecha)),m=new Map();
 fallas.filter(x=>set.has(x.fecha)).forEach(x=>{const o=m.get(x.codigo)||{codigo:x.codigo,categoria:x.categoria,cantidad:0};o.cantidad+=Number(x.cantidad);m.set(x.codigo,o)});
 const rows=[...m.values()].sort((a,b)=>b.cantidad-a.cantidad||a.codigo.localeCompare(b.codigo)),tot=rows.reduce((s,r)=>s+r.cantidad,0);let c=0;
-rows.forEach(r=>{const antes=c/tot;c+=r.cantidad;out.push({grupo:g,codigo:r.codigo,categoria:r.categoria,cantidad:r.cantidad,pct:r.cantidad/tot,acumulado:c/tot,vital:antes<0.8})})});return out}});
+const cum=[];let a=0;rows.forEach(r=>{a+=r.cantidad;cum.push(a/tot)});
+let K=0;cum.forEach((v,i)=>{if(Math.abs(v-0.8)<Math.abs(cum[K]-0.8))K=i});
+rows.forEach((r,i)=>{c+=r.cantidad;out.push({grupo:g,codigo:r.codigo,categoria:r.categoria,cantidad:r.cantidad,pct:r.cantidad/tot,acumulado:c/tot,vital:i<=K})})});return out}});
 dash.calc('control',{inputs:['dias'],title:'Gráfica de control p',description:'Proporción diaria de no conformes con límites a 3 sigma según las habitaciones preparadas cada día.',fn:(dias)=>{
 const pb=dias.reduce((s,d)=>s+Number(d.no_conformes),0)/dias.reduce((s,d)=>s+Number(d.preparadas),0);
 return dias.map(d=>{const n=Number(d.preparadas),p=Number(d.no_conformes)/n,e=3*Math.sqrt(pb*(1-pb)/n);return {fecha:d.fecha,dia:d.dia,tipo:d.tipo,n,p,lc:pb,lcs:pb+e,lci:Math.max(0,pb-e),fuera:p>pb+e}})}});

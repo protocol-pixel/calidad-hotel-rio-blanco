@@ -15,12 +15,19 @@ function tx(x,y,s,a){const e=el('text',Object.assign({x,y,'font-size':24,fill:'#
 [0,25,50,75,100].forEach(p=>{el('line',{x1:x0,x2:x1,y1:yp(p),y2:yp(p),stroke:'#DED3C1'});tx(x1+14,yp(p)+8,p+'%',{'text-anchor':'start',fill:'#7A6F60'})});
 [0,10,20,30,40,50].forEach(v=>tx(x0-14,yv(v)+8,v,{'text-anchor':'end',fill:'#7A6F60'}));
 el('line',{x1:x0,x2:x1,y1:yp(80),y2:yp(80),stroke:'#7A6F60','stroke-dasharray':'8 6','stroke-width':2});
-tx(x0+10,yp(80)-12,'Umbral 80%',{'text-anchor':'start',fill:'#7A6F60'});
+tx(x0+10,yp(80)-12,'Referencia 80%',{'text-anchor':'start',fill:'#7A6F60'});
+// Pocos vitales: con categorias discretas el acumulado no cae exacto en 80%,
+// asi que el corte es la categoria cuyo acumulado queda mas cerca del umbral.
+const cum=[];let a=0;D.forEach(r=>{a+=r[2];cum.push(a/T*100)});
+let K=0;cum.forEach((v,i)=>{if(Math.abs(v-80)<Math.abs(cum[K]-80))K=i});
 let c=0;const pts=[];
-D.forEach((r,i)=>{c+=r[2];const vital=c<=T*.75;
+D.forEach((r,i)=>{c+=r[2];const vital=i<=K;
 const b=el('rect',{x:cx(i)-bw*.31,y:yv(r[2]),width:bw*.62,height:base-yv(r[2]),rx:6,fill:vital?'#B9482F':'#BFB29E',class:'b',style:`animation-delay:${i*.12}s`});
 tx(cx(i),base+40,r[0]+' · '+r[1],{'font-weight':600});tx(cx(i),base+74,r[2]+' ('+(r[2]/T*100).toFixed(1).replace('.',',')+'%)',{fill:'#5B5348'});
 pts.push([cx(i),yp(c/T*100),c/T*100])});
+const xc=cx(K)+bw/2;
+el('line',{x1:xc,x2:xc,y1:44,y2:base,stroke:'#B9482F','stroke-dasharray':'6 6','stroke-width':2,class:'f',style:'animation-delay:2.6s'});
+tx(xc-14,36,`Pocos vitales · ${cum[K].toFixed(1).replace('.',',')}%`,{'text-anchor':'end',fill:'#B9482F','font-weight':700,class:'f',style:'animation-delay:2.6s'});
 el('line',{x1:x0,x2:x1,y1:base,y2:base,stroke:'#1F2622','stroke-width':2});
 el('polyline',{id:'cum',points:pts.map(p=>p[0]+','+p[1]).join(' '),fill:'none',stroke:'#1F2622','stroke-width':3});
 pts.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:7,fill:'#1F2622',class:'f',style:`animation-delay:${1.4+i*.22}s`});
