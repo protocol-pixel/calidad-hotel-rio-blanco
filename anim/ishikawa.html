@@ -14,7 +14,7 @@ el('line',{x1:20,x2:1396,y1:SY,y2:SY,stroke:ink,'stroke-width':4,'marker-end':'u
 const hd=el('g',{});el('rect',{x:1400,y:270,width:252,height:120,rx:16,fill:terra},hd);
 tx(1526,320,'Habitación',{'text-anchor':'middle','font-weight':700,fill:'#F4EEE3',style:'fill:#F4EEE3;font-size:28px'},hd);tx(1526,356,'con defectos',{'text-anchor':'middle',style:'fill:#F4EEE3;font-size:28px;font-weight:700'},hd);
 const TOPC=[['Mano de obra',['Sin capacitación en el estándar','Sin refuerzo en días pico','Supervisora con doble rol'],0],['Métodos',['Sin procedimiento escrito','Sin inspección final','Orden sin ver llegadas'],1],['Materiales',['Art. de aseo sin kits','Ropa blanca sin revisar'],0]];
-const bot=[['Máquinas y equipos',['Carros de limpieza incompletos']],['Medición',['Sin checklist ni registro']],['Entorno',['Pico de salidas 11-13 h']]];
+const bot=[['Máquinas y equipos',['Carros de limpieza incompletos']],['Medición',['Sin checklist ni registro']],['Medio ambiente',['Pico de salidas 11-13 h']]];
 let dl=0;
 TOPC.forEach((t,j)=>{const c=cols[j],m=t[2],g=el('g',{class:'a',style:`animation-delay:${dl}s`});dl+=.35;
 el('rect',{x:c-140,y:66,width:280,height:54,rx:12,fill:m?'#F6DCD3':'#FBF7F0',stroke:m?terra:ink,'stroke-width':m?3:1.5},g);
