@@ -12,7 +12,6 @@ Docente: Jimmy Nicola
 | **`exposicion.html`** | **El mazo que se expone.** 17 diapositivas: cubre todo el trabajo —diagnóstico, propuesta e impacto— de forma condensada. Flechas para avanzar, `F` pantalla completa, `S` notas del expositor |
 | `Informe_Final_...docx` / `.pdf` | **El entregable.** Informe técnico de 33 páginas con las 14 secciones que pide el curso |
 | `index.html` | Presentación completa, 24 diapositivas. Es el registro del trabajo y la fuente de la que se extraen las demás; no es la que se expone |
-| `exposicion-2.html` | Mazo centrado solo en la solución y el impacto. Se preparó cuando la exposición iba a dividirse en dos partes; **ya no se usa** |
 | `dashboard.html` | Dashboard interactivo: filtra por tipo de día o con un clic en la gráfica p |
 | `flujograma.html` | Flujograma animado del proceso actual y del propuesto |
 | `anim/` | Gráficos animados que usan las presentaciones |
