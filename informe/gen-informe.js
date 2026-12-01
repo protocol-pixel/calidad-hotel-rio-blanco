@@ -8,6 +8,7 @@ const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
   Table, TableRow, TableCell, WidthType, ShadingType, ImageRun, Footer,
   PageNumber, TableOfContents, PageBreak, BorderStyle, NumberFormat, VerticalAlign,
+  Tab, TabStopType, LeaderType,
 } = require('docx');
 
 const FIG = path.join(__dirname, 'figuras');
@@ -116,11 +117,35 @@ const portada = [
 ];
 
 // ---------- indice ----------
+// Si existe indice.json (ver gen-indice.js) se escribe un índice con los
+// números de página fijados. Un índice de campo de Word sale en blanco hasta
+// que alguien pulsa F9, y este documento se sube a una plataforma: el paso
+// manual no puede quedar pendiente. Sin ese archivo se cae al índice
+// automático, que al menos lista las secciones.
+let entradasIndice = null;
+try { entradasIndice = require('./indice.json'); } catch (e) { /* primera pasada */ }
+
+// Tabulador derecho con relleno de puntos, no PositionalTab: este último lo
+// ignora LibreOffice y el índice sale con huecos en vez de puntos guía.
+const lineaIndice = (texto, pagina) => {
+  const hijo = /^(\d+\.\d+\.|Anexo )/.test(texto);
+  return new Paragraph({
+    spacing: { line: 300, lineRule: 'auto', after: 60 },
+    indent: { left: hijo ? 340 : 0 },
+    tabStops: [{ type: TabStopType.RIGHT, position: ANCHO, leader: LeaderType.DOT }],
+    children: [
+      new TextRun({ text: texto, size: 22 }),
+      new TextRun({ size: 22, children: [new Tab()] }),
+      new TextRun({ text: String(pagina), size: 22 }),
+    ],
+  });
+};
+
 const indice = [
   new Paragraph({ spacing: { after: 240 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'ÍNDICE', bold: true, size: 28 })] }),
-  new TableOfContents('Contenido', { hyperlink: true, headingStyleRange: '1-2' }),
-  P('', { after: 0 }),
-  P([new TextRun({ text: 'Nota: para numerar el índice, abrir el documento y pulsar Ctrl+E y luego F9, o hacer clic derecho sobre el índice y elegir «Actualizar campos».', size: 18, italics: true })]),
+  ...(entradasIndice
+    ? entradasIndice.map(([t, p]) => lineaIndice(t, p))
+    : [new TableOfContents('Contenido', { hyperlink: true, headingStyleRange: '1-2' })]),
 ];
 
 // ---------- cuerpo ----------
