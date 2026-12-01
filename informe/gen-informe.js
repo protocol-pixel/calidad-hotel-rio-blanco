@@ -110,7 +110,8 @@ const portada = [
     children: [new TextRun({ text: 'Título del Informe: ', bold: true }), new TextRun({ text: 'Evaluación de la calidad del proceso de preparación de habitaciones del Hotel Río Blanco y propuesta de mejora', bold: true })],
   }),
   new Paragraph({ spacing: { after: 480 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '000000' } }, children: [] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'Autores: ', bold: true }), new TextRun('Alarcón Chávez, Jopse · Olivos Reyes, Jhon')] }),
+  // La plantilla pide "Apellidos y nombres", de ahí el orden.
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'Autor: ', bold: true }), new TextRun('Olivos Reyes, Jhon Kevin')] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: 'Docente: ', bold: true }), new TextRun('Nicola, Jimmy')] }),
   linea('PIURA - PERÚ'),
   linea('2026'),
@@ -492,7 +493,8 @@ const pieRomano = new Footer({
 });
 
 const doc = new Document({
-  creator: 'Alarcón Chávez, Jopse · Olivos Reyes, Jhon',
+  creator: 'Olivos Reyes, Jhon Kevin',
+  lastModifiedBy: 'Olivos Reyes, Jhon Kevin',
   title: 'Informe final del curso Gestión de la Calidad — Hotel Río Blanco',
   description: 'Evaluación de la calidad del proceso de preparación de habitaciones',
   numbering: {
